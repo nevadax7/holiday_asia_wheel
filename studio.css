@@ -6,7 +6,7 @@
 .wheel-prize-content{position:absolute;top:0;left:0;width:100%;height:50%;text-align:center}
 .wheel-prize-content img{display:block;width:100%;height:100%;aspect-ratio:auto;border:0;border-radius:0;object-fit:cover;object-position:50% 42%;box-shadow:none;mask-image:none}
 .wheel-prize-content:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 36%,#06192366 65%,#061923a6);pointer-events:none}
-.wheel-prize-content strong{position:absolute;z-index:1;left:50%;right:auto;top:48%;bottom:auto;transform:translateX(-50%);width:33%;box-sizing:border-box;padding:2.3% 1%;border:1px solid #e6c98b88;border-radius:5px;background:linear-gradient(135deg,#102633ec,#071721e8);box-shadow:0 3px 12px #00101860,inset 0 1px 0 #fff1cb1a;font-family:'Avenir Next','Helvetica Neue',Arial,sans-serif;font-weight:600;font-size:clamp(9px,2.3vw,13px);line-height:1.5;letter-spacing:.08em;color:#f3e4c3;text-shadow:none}
+.wheel-prize-content strong{position:absolute;z-index:1;left:50%;right:auto;top:48%;bottom:auto;transform:translateX(-50%);width:33%;box-sizing:border-box;padding:2.3% 1%;border:1px solid transparent;border-radius:0;background:none;box-shadow:none;font-family:'Avenir Next','Helvetica Neue',Arial,sans-serif;font-weight:600;font-size:clamp(9px,2.3vw,13px);line-height:1.5;letter-spacing:.08em;color:#f3e4c3;text-shadow:0 1px 3px #071721cc,0 0 6px #ffe2a655}
 .wheel-prize-content strong span{display:block;white-space:nowrap}
 .wheel-prize-content strong span+span{color:#fff7e9}
 .wheel-hub{display:none}
