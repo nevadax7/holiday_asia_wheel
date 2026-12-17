@@ -13,7 +13,10 @@ class PrizeWheel {
       photo.alt = prize.title;
       const label = document.createElement('strong');
       label.textContent = prize.shortTitle;
-      sector.append(photo, label);
+      const content = document.createElement('div');
+      content.className = 'wheel-prize-content';
+      content.append(photo, label);
+      sector.append(content);
       this.disk.append(sector);
     }
     this.hub = document.createElement('div');
@@ -31,6 +34,7 @@ class PrizeWheel {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) this.idle.pause();
   }
   buildIdleTrack() {
+    document.body.classList.remove('wheel-won');
     this.motion?.cancel();
     this.result.replaceChildren();
   }
@@ -55,6 +59,7 @@ class PrizeWheel {
     photo.src = prize.image;
     photo.alt = prize.title;
     this.result.replaceChildren(photo);
+    document.body.classList.add('wheel-won');
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       for (let i = 0; i < 42; i++) {
         const spark = document.createElement('i');

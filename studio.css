@@ -1,0 +1,21 @@
+.reel-section{padding:24px 20px 28px;background:radial-gradient(ellipse at 50% 40%,#174c5b,#071522 73%);border-radius:36px;max-width:640px;margin:24px auto;border:1px solid #b4e9ed33;box-shadow:0 25px 70px #09273855;position:relative}
+.reel-wrap{width:min(76vw,460px);margin:20px auto 30px}
+#reel-frame{background:#071824;border:10px solid #152a39;box-shadow:0 0 0 1px #ffe2a2,0 0 0 5px #0c1b29,0 0 35px #49ded155}
+.wheel-disk{background:conic-gradient(from -45deg,#164655 0 90deg,#273044 90deg 180deg,#123544 180deg 270deg,#34434c 270deg 360deg)}
+.wheel-sector{padding:0;display:block;clip-path:polygon(0 0,100% 0,50% 50%);background:linear-gradient(180deg,#ffffff10,transparent 48%)}
+.wheel-prize-content{position:absolute;top:4%;left:19%;width:62%;height:34%;text-align:center}
+.wheel-prize-content img{width:100%;height:100%;aspect-ratio:auto;border:0;border-radius:16px;object-fit:cover;box-shadow:none;mask-image:linear-gradient(black 62%,transparent)}
+.wheel-prize-content strong{position:absolute;left:0;right:0;bottom:7%;font-size:clamp(12px,2.9vw,18px);letter-spacing:.1em;text-shadow:0 2px 8px #000}
+.wheel-hub{display:none}
+.reel-wrap:after{top:-8px;border-top-color:#fff0c0;filter:drop-shadow(0 0 7px #ffc65b)}
+.reel-wrap:before{inset:2px;mask:radial-gradient(closest-side,transparent 95%,black 95.5%,black 97%,transparent 97.5%);background:repeating-conic-gradient(#ffe5a5 0deg 2deg,transparent 2deg 12deg)}
+.is-spinning #reel-frame{box-shadow:0 0 0 1px #fff3ce,0 0 0 5px #0c1b29,0 0 55px #43e5d98c}
+#spin-btn{background:linear-gradient(110deg,#ffe6a4,#e6ad4a);color:#182632;border:0;border-radius:100px;min-width:220px;box-shadow:0 4px 24px #e0b25344;letter-spacing:.12em}
+body.wheel-won .reel-section{display:none}
+body.wheel-won #result-panel{background:radial-gradient(at top,#1f4d56,#071522);border:1px solid #e2c184;border-radius:28px;color:#fff7e5;padding:22px;max-width:600px;margin:28px auto;box-shadow:0 0 55px #0d5b6255}
+body.wheel-won #result-panel p{color:#fff5df}
+.wheel-finale{max-width:100%;border-radius:16px}
+.wheel-finale img{aspect-ratio:1.3}
+.wheel-finale:after{animation-duration:1.8s}
+.win-spark{width:7px;height:7px}
+@media(max-width:500px){.reel-section{padding:14px 8px}.wheel-prize-content{left:18%;width:64%}body.wheel-won #result-panel{padding:14px}}
