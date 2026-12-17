@@ -1,0 +1,17 @@
+.reel-wrap{width:min(82vw,410px);margin:14px auto}
+.reel-pointer,.reel-glow{display:none}
+.reel-wrap:after{content:'';position:absolute;top:-7px;left:50%;transform:translateX(-50%);border-left:13px solid transparent;border-right:13px solid transparent;border-top:30px solid #ffc662;filter:drop-shadow(0 2px 2px #563414);z-index:4}
+#reel-frame{position:relative;width:100%;height:auto;aspect-ratio:1;border-radius:50%;padding:0;border:8px double #ffe2a3;overflow:hidden;background:#094f51;box-shadow:0 8px 32px #073c4b60}
+.wheel-disk{position:absolute;inset:0;background:repeating-conic-gradient(from -45deg,#e9c982 0deg 1deg,#125761 1deg 90deg,#e9c982 90deg 91deg,#287879 91deg 180deg)}
+.wheel-sector{position:absolute;inset:0;transform:rotate(var(--angle));display:flex;align-items:center;flex-direction:column;padding-top:4%;gap:2%;color:white;font:bold clamp(10px,2vw,15px) system-ui}
+.wheel-sector img{width:26%;aspect-ratio:1;border-radius:50%;object-fit:cover;border:2px solid #efce86}
+.wheel-hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;width:16%;aspect-ratio:1;display:grid;place-items:center;background:radial-gradient(at 35% 25%,#fff5ce,#d1a55b);color:#20494b;font:bold 23px Georgia;box-shadow:0 3px 10px #153a44}
+.wheel-finale{position:relative;overflow:hidden;border-radius:18px;margin:auto auto 16px;max-width:420px}
+.wheel-finale img{display:block;width:100%;aspect-ratio:1.65;object-fit:cover}
+.wheel-finale:after{content:'';position:absolute;inset:0;pointer-events:none;animation:show-prize 1.5s ease-out 3 both}
+.wheel-finale[data-prize=bavarian]:after{background:repeating-conic-gradient(from 4deg at 25% 28%,transparent 0 11deg,#ffd684 12deg,transparent 13deg 24deg);mask-image:radial-gradient(circle at 25% 28%,transparent 3%,black 11%,transparent 28%)}
+.wheel-finale[data-prize=retro]:after{background:linear-gradient(115deg,transparent 30%,#fff5caab,transparent 60%)}
+.wheel-finale[data-prize=spa]:after{background:repeating-radial-gradient(ellipse at center,transparent 0 13%,#d6ffff88 14%,transparent 15%)}
+.wheel-finale[data-prize=week]:after{background:radial-gradient(ellipse at 40% 150%,#45e7e5bb 43%,#fff9 45%,transparent 48%)}
+@keyframes show-prize{from{transform:scale(.65) translateY(8%);opacity:0}35%{opacity:1}to{transform:scale(1.35);opacity:0}}
+@media(prefers-reduced-motion:reduce){.wheel-finale:after{animation:none;opacity:0}}
