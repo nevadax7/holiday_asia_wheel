@@ -12,7 +12,8 @@ class PrizeWheel {
       photo.src = prize.image;
       photo.alt = prize.title;
       const label = document.createElement('strong');
-      label.textContent = prize.shortTitle;
+      const titles = {week: 'НЕДЕЛЯ ОТДЫХА', spa: 'SPA НА ДВОИХ', retro: 'РЕТРО-АВТОМОБИЛЬ', bavarian: 'БАВАРСКИЙ ВЕЧЕР'};
+      label.textContent = titles[prize.id] || prize.title;
       const content = document.createElement('div');
       content.className = 'wheel-prize-content';
       content.append(photo, label);
