@@ -847,8 +847,8 @@ body.grand-celebration-active .reel-wrap::after{
   .btn--spin{ width: 100%; }
 }
 </style>
-<link rel="stylesheet" href="wheel.css">
-<script src="wheel.js"></script>
+<link rel="stylesheet" href="wheel.css?v=marquee2">
+<script src="wheel.js?v=marquee2"></script>
 </head>
 <body>
 
@@ -1226,8 +1226,8 @@ class ReelEngine {
   isSpinning() { return this.spinning; }
 }
 
-const NORMAL_DRAW_AUDIO_URL = './spin-normal.mp3';
-const GRAND_DRAW_AUDIO_URL = './spin-grand.mp3';
+const NORMAL_DRAW_AUDIO_URL = './casino-groove.wav';
+const GRAND_DRAW_AUDIO_URL = './casino-groove.wav';
 const AUDIO_STORAGE_KEY = 'holidayAsiaDraw.soundEnabled';
 
 class AudioManager {
@@ -1677,18 +1677,13 @@ class UIController {
     const { dom } = this;
     const ticket = this.ticketManager.get();
     this.setState(STATES.RESULT);
-    this.reelEngine.reveal(prize, this.audioManager.isEnabled());
     dom.resultTicket.textContent = 'Билет №' + ticket;
     dom.resultEyebrow.textContent = prize.grandPrize ? 'Главный приз!' : 'Поздравляем!';
     dom.resultPrize.textContent = prize.title;
     dom.resultGrandSub.hidden = !prize.grandPrize;
     dom.resultPanel.classList.toggle('result-panel--grand', prize.grandPrize);
     dom.resultPanel.hidden = false;
-    if (prize.grandPrize) {
-      try { this.celebrationManager.celebrateGrandPrize(cardEl); } catch (err) { log('Grand celebration error (ignored):', err); }
-    } else {
-      try { this.celebrationManager.celebrateNormalPrize(cardEl); } catch (err) { log('Celebration error (ignored):', err); }
-    }
+    this.reelEngine.reveal(prize, this.audioManager.isEnabled());
   }
   handleReset() {
     this.ticketManager.clear();

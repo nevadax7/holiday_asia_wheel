@@ -18,7 +18,7 @@ class PrizeWheel {
     }
     this.hub = document.createElement('div');
     this.hub.className = 'wheel-hub';
-    this.hub.textContent = 'HA';
+    this.hub.setAttribute('aria-hidden','true');
     frame.replaceChildren(this.disk, this.hub);
     this.result = document.createElement('div');
     this.result.className = 'wheel-finale';
@@ -55,6 +55,19 @@ class PrizeWheel {
     photo.src = prize.image;
     photo.alt = prize.title;
     this.result.replaceChildren(photo);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      for (let i = 0; i < 42; i++) {
+        const spark = document.createElement('i');
+        spark.className = 'win-spark';
+        spark.style.left = (i % 2 ? 83 : 17) + '%';
+        spark.style.background = ['#ffd779','#8ff9eb','#fff4d3'][i%3];
+        this.result.append(spark);
+        const angle = i * 2.4;
+        const distance = 45 + i % 11 * 14;
+        spark.animate([{opacity:0},{opacity:1,offset:.12},{opacity:0,transform:'translate('+Math.cos(angle)*distance+'px,'+(Math.sin(angle)*distance+40)+'px) scale(.35)'}],
+          {duration:1050,delay:(i%2)*420+(i%3)*90,easing:'ease-out',fill:'both'}).finished.then(()=>spark.remove());
+      }
+    }
     this.result.parentElement.scrollIntoView({block:'center',behavior:'smooth'});
     if (!sound || !this.audio) return;
     const notes = {spa:[830,1245,1660],retro:[66,92,140],bavarian:[990,1485,1980],week:[180,270,360]};
